@@ -1,0 +1,26 @@
+services:
+  matjar-api:
+    container_name: matjar-api
+    build: 
+      context: ../..
+      target: dev
+      dockerfile: "apps/api/Dockerfile"
+    develop:
+      watch:
+      - action: sync
+        path: "../../apps/api/src"
+        target: "/app/apps/api/src"
+        ignore:
+          - node_modules
+          - prisma
+      - action: rebuild
+        path: ../../apps/api/package.json
+    ports:
+      - "3000:3000"
+    env_file:
+      - "../../apps/api/.env.development"
+    volumes:
+      - "../../apps/api/src/prisma:/app/apps/api/src/prisma"
+    depends_on:
+      - postgres
+    restart: unless-stopped

@@ -1,0 +1,8 @@
+{
+  "name": "ai-service",
+  "private": true,
+  "scripts": {
+    "start:dev": "uv run main.py",
+    "start:build": "uv sync"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tasks": {
+    "start:build": {
+      "dependsOn": ["^start:build"],
+      "outputs": ["dist/**"]
+    },
+     "start:dev": {
+      "persistent": true,
+      "cache": false
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Matjar",
+  "private": true,
+  "scripts": {
+    "build": "turbo run start:build",
+    "dev": "turbo run start:dev",
+    "lint": "turbo run lint"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/dotenv": "^6.1.1",
+    "@types/jest": "^30.0.0",
+    "eslint": "^10.8.0",
+    "turbo": "^2.5.0",
+    "typescript": "~6.0.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.6.2"
+    }
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
